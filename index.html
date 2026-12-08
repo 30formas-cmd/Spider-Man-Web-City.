@@ -11,7 +11,7 @@
 <body>
 <div id="menu"><div class="panel"><h1>WEB CITY</h1><p>A lighter 3D city prototype. Explore, jump and swing between the rooftops.</p><button class="btn" id="start">ENTER THE CITY</button><p style="font-size:11px">Mobile-friendly test build</p></div></div>
 <div id="error"><div class="panel"><h2>3D graphics couldn't start</h2><p id="errorText">This browser may be blocking WebGL. Try opening the game in Safari or Chrome with graphics enabled.</p><button class="btn" onclick="location.reload()">TRY AGAIN</button></div></div>
-<div id="hud"><div class="brand">WEB CITY</div><div class="status" id="status">READY</div><div id="tophelp">KEYBOARD: WASD OR ARROWS MOVE · SPACE JUMP · HOLD MOUSE TO SWING · E ZIP · DRAG TO TURN CAMERA</div><div id="help">WASD / arrows move · Space jump · Hold click swing · E zip · Drag to turn camera</div></div>
+<div id="hud"><div class="brand">WEB CITY</div><div class="status" id="status">READY</div><div id="tophelp">IPAD KEYBOARD: TAP GAME, THEN WASD · SPACE JUMP · E ZIP · HOLD MOUSE TO SWING</div><div id="help">iPad keyboard: tap game, then WASD · Space jump · E zip · Hold mouse to swing</div></div>
 <div id="mobile"><div id="stick"><div id="nub"></div></div><div id="buttons"><button id="jump">JUMP</button><button id="zip">ZIP</button><button id="swing">SWING</button></div></div>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
@@ -68,9 +68,11 @@ if(renderer){
  let x=0,z=0,y=0,vx=0,vz=0,vy=0,yaw=0,cameraYaw=0,anchor=null,swinging=false,draggingCamera=false,lastPointerX=0;
  const keys={};let stickX=0,stickY=0,stickActive=false;
  const keyMap={KeyW:'forward',ArrowUp:'forward',KeyS:'back',ArrowDown:'back',KeyA:'left',ArrowLeft:'left',KeyD:'right',ArrowRight:'right'};
- document.addEventListener('keydown',e=>{if(keyMap[e.code]){keys[keyMap[e.code]]=true;e.preventDefault()}if(e.code==='Space'){e.preventDefault();if(started&&y<=.01)vy=9}if(e.code==='KeyE')zip();},true);
- document.addEventListener('keyup',e=>{if(keyMap[e.code])keys[keyMap[e.code]]=false;},true);
+ function movementForKey(e){const code=e.code||'';const key=(e.key||'').toLowerCase();return keyMap[code]||({w:'forward',arrowup:'forward',s:'back',arrowdown:'back',a:'left',arrowleft:'left',d:'right',arrowright:'right'}[key]||null)}
+ document.addEventListener('keydown',e=>{const move=movementForKey(e);if(move){keys[move]=true;e.preventDefault()}if(e.code==='Space'||e.key===' '){e.preventDefault();if(started&&y<=.01)vy=9}if(e.code==='KeyE'||(e.key||'').toLowerCase()==='e')zip();},true);
+ document.addEventListener('keyup',e=>{const move=movementForKey(e);if(move)keys[move]=false;},true);
  addEventListener('blur',()=>{Object.keys(keys).forEach(k=>keys[k]=false)});
+ document.addEventListener('pointerdown',()=>{if(started)renderer.domElement.focus()});
  renderer.domElement.addEventListener('click',()=>renderer.domElement.focus()); renderer.domElement.addEventListener('pointerdown',e=>{if(started&&e.pointerType!=='mouse'){draggingCamera=true;lastPointerX=e.clientX}}); renderer.domElement.addEventListener('pointermove',e=>{if(draggingCamera){cameraYaw-=(e.clientX-lastPointerX)*.008;lastPointerX=e.clientX}}); addEventListener('pointerup',()=>draggingCamera=false); addEventListener('mousemove',e=>{if(e.buttons===2)cameraYaw-=e.movementX*.006});
  function nearest(){let best=null,dist=120;scene.children.forEach(o=>{if(o.isMesh&&o.geometry.type==='BoxGeometry'&&o.position.y>10){const d=Math.hypot(o.position.x-x,o.position.z-z);if(d<dist){dist=d;best=new THREE.Vector3(o.position.x,o.position.y+o.geometry.parameters.height/2,o.position.z)}}});return best}
  function begin(){if(swinging)return;anchor=nearest();if(anchor){swinging=true;rope=new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(x,y+2,z),anchor]),new THREE.LineBasicMaterial({color:0xffffff}));scene.add(rope)}}
