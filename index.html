@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Web City</title>
 <style>
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#081321;color:white;font-family:Arial,sans-serif}canvas{display:block}#menu,#error{position:fixed;inset:0;z-index:5;display:grid;place-items:center;background:linear-gradient(140deg,#07111f,#12345b);padding:20px}#error{display:none;z-index:8;background:#081321} .panel{width:min(500px,94vw);padding:28px;border:1px solid #ffffff40;border-radius:18px;background:#091827ed;text-align:center}h1{font-size:clamp(38px,9vw,64px);margin:0 0 12px;letter-spacing:-2px}p{color:#c6d8eb;line-height:1.5}.btn{border:0;border-radius:10px;padding:15px 24px;background:#e3313c;color:white;font-weight:900;font-size:16px}#hud{position:fixed;inset:0;pointer-events:none;text-shadow:0 2px 5px #000;font-weight:bold}.brand{position:absolute;top:15px;left:16px;letter-spacing:2px}.status{position:absolute;top:15px;right:16px;font-size:12px}#help{position:absolute;bottom:12px;left:12px;font-size:12px;line-height:1.5;background:#07111dcc;padding:9px;border-radius:8px}#mobile{display:none;position:fixed;bottom:16px;left:0;right:0;justify-content:space-between;padding:0 14px;pointer-events:none}#stick{width:110px;height:110px;border:2px solid #ffffff88;border-radius:50%;background:#07111b99;pointer-events:auto;touch-action:none;position:relative}#nub{position:absolute;width:42px;height:42px;left:32px;top:32px;border-radius:50%;background:#ffffffbb}#buttons{display:flex;gap:8px;align-items:end;pointer-events:auto}#buttons button{width:58px;height:58px;border-radius:50%;border:1px solid white;background:#123b69;color:white;font-weight:bold;font-size:11px;touch-action:none}#buttons #swing{background:#d52c3c}@media(pointer:coarse){#mobile{display:flex}#help{display:none}.status{top:auto;bottom:140px}}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#081321;color:white;font-family:Arial,sans-serif}canvas{display:block}#menu,#error{position:fixed;inset:0;z-index:5;display:grid;place-items:center;background:linear-gradient(140deg,#07111f,#12345b);padding:20px}#error{display:none;z-index:8;background:#081321} .panel{width:min(500px,94vw);padding:28px;border:1px solid #ffffff40;border-radius:18px;background:#091827ed;text-align:center}h1{font-size:clamp(38px,9vw,64px);margin:0 0 12px;letter-spacing:-2px}p{color:#c6d8eb;line-height:1.5}.btn{border:0;border-radius:10px;padding:15px 24px;background:#e3313c;color:white;font-weight:900;font-size:16px}#hud{position:fixed;inset:0;pointer-events:none;text-shadow:0 2px 5px #000;font-weight:bold}.brand{position:absolute;top:15px;left:16px;letter-spacing:2px}.status{position:absolute;top:15px;right:16px;font-size:12px}#help{position:absolute;bottom:12px;left:12px;font-size:12px;line-height:1.5;background:#07111dcc;padding:9px;border-radius:8px}#tophelp{position:absolute;top:48px;left:50%;transform:translateX(-50%);font-size:11px;line-height:1.5;text-align:center;background:#07111dcc;border:1px solid #ffffff35;border-radius:9px;padding:7px 12px;white-space:nowrap}#mobile{display:none;position:fixed;bottom:16px;left:0;right:0;justify-content:space-between;padding:0 14px;pointer-events:none}#stick{width:110px;height:110px;border:2px solid #ffffff88;border-radius:50%;background:#07111b99;pointer-events:auto;touch-action:none;position:relative}#nub{position:absolute;width:42px;height:42px;left:32px;top:32px;border-radius:50%;background:#ffffffbb}#buttons{display:flex;gap:8px;align-items:end;pointer-events:auto}#buttons button{width:58px;height:58px;border-radius:50%;border:1px solid white;background:#123b69;color:white;font-weight:bold;font-size:11px;touch-action:none}#buttons #swing{background:#d52c3c}@media(pointer:coarse){#mobile{display:flex}#help{display:none}.status{top:auto;bottom:140px}}
 </style>
 </head>
 <body>
 <div id="menu"><div class="panel"><h1>WEB CITY</h1><p>A lighter 3D city prototype. Explore, jump and swing between the rooftops.</p><button class="btn" id="start">ENTER THE CITY</button><p style="font-size:11px">Mobile-friendly test build</p></div></div>
 <div id="error"><div class="panel"><h2>3D graphics couldn't start</h2><p id="errorText">This browser may be blocking WebGL. Try opening the game in Safari or Chrome with graphics enabled.</p><button class="btn" onclick="location.reload()">TRY AGAIN</button></div></div>
-<div id="hud"><div class="brand">WEB CITY</div><div class="status" id="status">READY</div><div id="help">WASD move · Space jump · Hold click swing · E zip</div></div>
+<div id="hud"><div class="brand">WEB CITY</div><div class="status" id="status">READY</div><div id="tophelp">KEYBOARD: WASD MOVE · SPACE JUMP · HOLD CLICK TO SWING · E ZIP · ← → CAMERA</div><div id="help">WASD move · Space jump · Hold click swing · E zip · Arrow keys rotate camera</div></div>
 <div id="mobile"><div id="stick"><div id="nub"></div></div><div id="buttons"><button id="jump">JUMP</button><button id="zip">ZIP</button><button id="swing">SWING</button></div></div>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
@@ -29,7 +29,7 @@ try{
  const sun=new THREE.DirectionalLight(0xffffff,1.2);sun.position.set(-30,60,25);scene.add(sun);
  const material=(color)=>new THREE.MeshLambertMaterial({color});
  const ground=new THREE.Mesh(new THREE.PlaneGeometry(500,500),material(0x536c60));ground.rotation.x=-Math.PI/2;ground.position.y=-.2;scene.add(ground);
- const roadMat=material(0x252d38),lineMat=material(0xe0d9bd);
+ const roadMat=material(0x252d38),lineMat=material(0xe0d9bd);const rooftops=[];
  for(let i=-2;i<=2;i++){
   const road=new THREE.Mesh(new THREE.BoxGeometry(14,.08,330),roadMat);road.position.set(i*55,0,0);scene.add(road);
   const cross=new THREE.Mesh(new THREE.BoxGeometry(330,.08,14),roadMat);cross.position.set(0,0,i*55);scene.add(cross);
@@ -38,23 +38,36 @@ try{
   if(i===0&&j===0)continue;
   const h=22+((i*17+j*23+100)%5)*9;
   const b=new THREE.Mesh(new THREE.BoxGeometry(22,h,22),material([0x344d68,0x526b80,0x263d56][Math.abs(i+j)%3]));
-  b.position.set(i*55+(i<0?-19:19),h/2,j*55+(j<0?-19:19));scene.add(b);
+  b.position.set(i*55+(i<0?-19:19),h/2,j*55+(j<0?-19:19));scene.add(b);rooftops.push({x:b.position.x,z:b.position.z,top:h,w:22,d:22});
  }
- // Simple original masked hero made from a few low-poly shapes.
+ // More detailed original red-and-blue web hero.
  hero=new THREE.Group();scene.add(hero);
- const body=new THREE.Mesh(new THREE.BoxGeometry(1,1.5,.55),material(0xb51e32));body.position.y=1.45;hero.add(body);
- const chest=new THREE.Mesh(new THREE.BoxGeometry(1.02,.65,.58),material(0x153d91));chest.position.set(0,1.45,-.02);hero.add(chest);
- const head=new THREE.Mesh(new THREE.SphereGeometry(.38,8,6),material(0xb51e32));head.position.y=2.48;hero.add(head);
- const eyeMat=new THREE.MeshBasicMaterial({color:0xffffff});
- for(const x of [-.14,.14]){const eye=new THREE.Mesh(new THREE.SphereGeometry(.09,6,4),eyeMat);eye.scale.set(1,1.5,.3);eye.position.set(x,2.5,-.32);hero.add(eye)}
+ const suitRed=material(0xc51f35),suitBlue=material(0x123d91),darkSuit=material(0x101b36),eyeMat=new THREE.MeshBasicMaterial({color:0xffffff});
+ const torso=new THREE.Mesh(new THREE.CapsuleGeometry(.43,.92,5,10),suitRed);torso.position.y=1.52;hero.add(torso);
+ const chest=new THREE.Mesh(new THREE.SphereGeometry(.45,12,10),suitBlue);chest.scale.set(1,.83,.48);chest.position.set(0,1.55,-.12);hero.add(chest);
+ const belt=new THREE.Mesh(new THREE.BoxGeometry(.72,.13,.42),darkSuit);belt.position.y=.94;hero.add(belt);
+ const head=new THREE.Mesh(new THREE.SphereGeometry(.39,14,10),suitRed);head.scale.set(.92,1.12,.9);head.position.y=2.48;hero.add(head);
+ for(const side of [-1,1]){
+  const eye=new THREE.Mesh(new THREE.SphereGeometry(.115,10,8),eyeMat);eye.scale.set(.72,1.35,.28);eye.position.set(side*.15,2.52,-.335);hero.add(eye);
+  const arm=new THREE.Mesh(new THREE.CapsuleGeometry(.16,.66,4,8),suitRed);arm.position.set(side*.57,1.62,0);arm.rotation.z=-side*.22;hero.add(arm);
+  const glove=new THREE.Mesh(new THREE.SphereGeometry(.17,8,6),suitBlue);glove.position.set(side*.64,1.18,0);hero.add(glove);
+  const leg=new THREE.Mesh(new THREE.CapsuleGeometry(.19,.7,4,8),suitBlue);leg.position.set(side*.22,.53,0);hero.add(leg);
+  const boot=new THREE.Mesh(new THREE.BoxGeometry(.28,.22,.43),suitRed);boot.position.set(side*.22,.12,-.08);hero.add(boot);
+ }
+ const webMat=new THREE.LineBasicMaterial({color:0x20283b}),webPts=[];
+ for(let yy=1.25;yy<=1.9;yy+=.16){webPts.push(new THREE.Vector3(-.34,yy,-.48),new THREE.Vector3(.34,yy,-.48))}
+ for(let xx=-.3;xx<=.31;xx+=.15){webPts.push(new THREE.Vector3(xx,1.22,-.49),new THREE.Vector3(xx,1.9,-.49))}
+ hero.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(webPts),webMat));
+ const maskLines=[];for(const xx of [-.22,-.1,0,.1,.22])maskLines.push(new THREE.Vector3(xx,2.25,-.33),new THREE.Vector3(xx*.7,2.7,-.3));
+ hero.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(maskLines),webMat));
 }catch(err){
  errorBox.style.display='grid';document.getElementById('errorText').textContent='The 3D engine could not start: '+(err?.message||'WebGL unavailable');
 }
 if(renderer){
- let x=0,z=0,y=0,vx=0,vz=0,vy=0,yaw=0,anchor=null,swinging=false;
+ let x=0,z=0,y=0,vx=0,vz=0,vy=0,yaw=0,cameraYaw=0,anchor=null,swinging=false,draggingCamera=false,lastPointerX=0;
  const keys={};let stickX=0,stickY=0;
  addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;if(e.code==='Space'){e.preventDefault();if(y<=.01)vy=9}if(e.key.toLowerCase()==='e')zip()});
- addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
+ addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false); addEventListener('keydown',e=>{if(e.key==='ArrowLeft')cameraYaw-=.08;if(e.key==='ArrowRight')cameraYaw+=.08}); renderer.domElement.addEventListener('pointerdown',e=>{if(started&&e.pointerType!=='mouse'){draggingCamera=true;lastPointerX=e.clientX}}); renderer.domElement.addEventListener('pointermove',e=>{if(draggingCamera){cameraYaw-=(e.clientX-lastPointerX)*.008;lastPointerX=e.clientX}}); addEventListener('pointerup',()=>draggingCamera=false); addEventListener('mousemove',e=>{if(e.buttons===2)cameraYaw-=e.movementX*.006});
  function nearest(){let best=null,dist=120;scene.children.forEach(o=>{if(o.isMesh&&o.geometry.type==='BoxGeometry'&&o.position.y>10){const d=Math.hypot(o.position.x-x,o.position.z-z);if(d<dist){dist=d;best=new THREE.Vector3(o.position.x,o.position.y+o.geometry.parameters.height/2,o.position.z)}}});return best}
  function begin(){if(swinging)return;anchor=nearest();if(anchor){swinging=true;rope=new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(x,y+2,z),anchor]),new THREE.LineBasicMaterial({color:0xffffff}));scene.add(rope)}}
  function stop(){swinging=false;anchor=null;if(rope){scene.remove(rope);rope.geometry.dispose();rope.material.dispose();rope=null}}
@@ -72,8 +85,9 @@ if(renderer){
    vx+=(right*8-vx)*Math.min(1,dt*4);vz+=(forward*8-vz)*Math.min(1,dt*4);
    if(!swinging){vx*=.985;vz*=.985;vy-=20*dt}else if(anchor){const p=new THREE.Vector3(x,y,z),diff=p.sub(anchor),len=diff.length();if(len>24){const pull=diff.normalize().multiplyScalar(-Math.min(18,(len-24)*2));vx+=pull.x*dt;vy+=pull.y*dt;vz+=pull.z*dt}if(rope)rope.geometry.setFromPoints([new THREE.Vector3(x,y+2,z),anchor])}
    x+=vx*dt;y+=vy*dt;z+=vz*dt;if(y<0){y=0;vy=0}
+   for(const roof of rooftops){if(Math.abs(x-roof.x)<roof.w/2-.25&&Math.abs(z-roof.z)<roof.d/2-.25&&vy<=0&&y<=roof.top&&y+Math.max(0,-vy*dt)>=roof.top-.15){y=roof.top;vy=0}}
    hero.position.set(x,y,z);hero.rotation.y=Math.atan2(-vx,-vz);
-   const target=new THREE.Vector3(x,y+1.5,z);const desired=new THREE.Vector3(x+Math.sin(yaw)*8,y+5,z+Math.cos(yaw)*8);camera.position.lerp(desired,Math.min(1,dt*4));camera.lookAt(target);
+   const target=new THREE.Vector3(x,y+1.5,z);const desired=new THREE.Vector3(x+Math.sin(cameraYaw)*8,y+5,z+Math.cos(cameraYaw)*8);camera.position.lerp(desired,Math.min(1,dt*4));camera.lookAt(target);
    status.textContent=swinging?'WEB SWINGING':'EXPLORE THE CITY';
   }
   renderer.render(scene,camera);
