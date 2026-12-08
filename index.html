@@ -11,7 +11,7 @@
 <body>
 <div id="menu"><div class="panel"><h1>WEB CITY</h1><p>A lighter 3D city prototype. Explore, jump and swing between the rooftops.</p><button class="btn" id="start">ENTER THE CITY</button><p style="font-size:11px">Mobile-friendly test build</p></div></div>
 <div id="error"><div class="panel"><h2>3D graphics couldn't start</h2><p id="errorText">This browser may be blocking WebGL. Try opening the game in Safari or Chrome with graphics enabled.</p><button class="btn" onclick="location.reload()">TRY AGAIN</button></div></div>
-<div id="hud"><div class="brand">WEB CITY</div><div class="status" id="status">READY</div><div id="tophelp">KEYBOARD: WASD MOVE · SPACE JUMP · HOLD CLICK TO SWING · E ZIP · ← → CAMERA</div><div id="help">WASD move · Space jump · Hold click swing · E zip · Arrow keys rotate camera</div></div>
+<div id="hud"><div class="brand">WEB CITY</div><div class="status" id="status">READY</div><div id="tophelp">KEYBOARD: CLICK GAME · WASD MOVE · SPACE JUMP · HOLD MOUSE TO SWING · E ZIP · ← → CAMERA</div><div id="help">WASD move · Space jump · Hold click swing · E zip · Arrow keys rotate camera</div></div>
 <div id="mobile"><div id="stick"><div id="nub"></div></div><div id="buttons"><button id="jump">JUMP</button><button id="zip">ZIP</button><button id="swing">SWING</button></div></div>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
@@ -21,6 +21,7 @@ try{
  renderer=new THREE.WebGLRenderer({antialias:false,alpha:false,powerPreference:'low-power',failIfMajorPerformanceCaveat:false});
  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,.75));
  renderer.setSize(innerWidth,innerHeight);
+ renderer.domElement.tabIndex=0;renderer.domElement.style.outline='none';
  renderer.setClearColor(0x91b8d8);
  document.body.appendChild(renderer.domElement);
  scene=new THREE.Scene();scene.background=new THREE.Color(0x91b8d8);scene.fog=new THREE.Fog(0x91b8d8,100,300);
@@ -65,24 +66,25 @@ try{
 }
 if(renderer){
  let x=0,z=0,y=0,vx=0,vz=0,vy=0,yaw=0,cameraYaw=0,anchor=null,swinging=false,draggingCamera=false,lastPointerX=0;
- const keys={};let stickX=0,stickY=0;
- addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;if(e.code==='Space'){e.preventDefault();if(y<=.01)vy=9}if(e.key.toLowerCase()==='e')zip()});
- addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false); addEventListener('keydown',e=>{if(e.key==='ArrowLeft')cameraYaw-=.08;if(e.key==='ArrowRight')cameraYaw+=.08}); renderer.domElement.addEventListener('pointerdown',e=>{if(started&&e.pointerType!=='mouse'){draggingCamera=true;lastPointerX=e.clientX}}); renderer.domElement.addEventListener('pointermove',e=>{if(draggingCamera){cameraYaw-=(e.clientX-lastPointerX)*.008;lastPointerX=e.clientX}}); addEventListener('pointerup',()=>draggingCamera=false); addEventListener('mousemove',e=>{if(e.buttons===2)cameraYaw-=e.movementX*.006});
+ const keys={};let stickX=0,stickY=0,stickActive=false;
+ addEventListener('keydown',e=>{const k=e.key.toLowerCase();keys[k]=true;if(['arrowup','arrowdown','arrowleft','arrowright',' '].includes(k))e.preventDefault();if(e.code==='Space'&&started&&y<=.01)vy=9;if(k==='e')zip();if(k==='arrowleft')cameraYaw+=.08;if(k==='arrowright')cameraYaw-=.08});
+ addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false}); renderer.domElement.addEventListener('pointerdown',e=>{if(started&&e.pointerType!=='mouse'){draggingCamera=true;lastPointerX=e.clientX}}); renderer.domElement.addEventListener('pointermove',e=>{if(draggingCamera){cameraYaw-=(e.clientX-lastPointerX)*.008;lastPointerX=e.clientX}}); addEventListener('pointerup',()=>draggingCamera=false); addEventListener('mousemove',e=>{if(e.buttons===2)cameraYaw-=e.movementX*.006});
  function nearest(){let best=null,dist=120;scene.children.forEach(o=>{if(o.isMesh&&o.geometry.type==='BoxGeometry'&&o.position.y>10){const d=Math.hypot(o.position.x-x,o.position.z-z);if(d<dist){dist=d;best=new THREE.Vector3(o.position.x,o.position.y+o.geometry.parameters.height/2,o.position.z)}}});return best}
  function begin(){if(swinging)return;anchor=nearest();if(anchor){swinging=true;rope=new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(x,y+2,z),anchor]),new THREE.LineBasicMaterial({color:0xffffff}));scene.add(rope)}}
  function stop(){swinging=false;anchor=null;if(rope){scene.remove(rope);rope.geometry.dispose();rope.material.dispose();rope=null}}
  function zip(){if(!started)return;const a=nearest();if(a){const d=a.clone().sub(new THREE.Vector3(x,y,z)).normalize();vx+=d.x*16;vz+=d.z*16;vy+=d.y*8;stop()}}
- document.getElementById('start').onclick=()=>{started=true;paused=false;menu.style.display='none';status.textContent='EXPLORE THE CITY'};
+ document.getElementById('start').onclick=()=>{started=true;paused=false;menu.style.display='none';status.textContent='EXPLORE THE CITY';renderer.domElement.focus();};
  addEventListener('mousedown',e=>{if(e.button===0&&started)begin()});addEventListener('mouseup',e=>{if(e.button===0)stop()});
  document.getElementById('swing').onpointerdown=begin;document.getElementById('swing').onpointerup=stop;document.getElementById('zip').onpointerdown=zip;document.getElementById('jump').onpointerdown=()=>{if(y<=.01)vy=9};
  const stick=document.getElementById('stick'),nub=document.getElementById('nub');
- function stickMove(e){const r=stick.getBoundingClientRect();let dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),d=Math.hypot(dx,dy),m=32;if(d>m){dx*=m/d;dy*=m/d}stickX=dx/m;stickY=dy/m;nub.style.transform='translate('+dx+'px,'+dy+'px)'}
- stick.onpointerdown=e=>{stick.setPointerCapture(e.pointerId);stickMove(e)};stick.onpointermove=e=>{if(e.buttons)stickMove(e)};stick.onpointerup=()=>{stickX=stickY=0;nub.style.transform='translate(0,0)'};
+ function stickMove(e){const r=stick.getBoundingClientRect();let dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),d=Math.hypot(dx,dy),m=38;if(d>m){dx*=m/d;dy*=m/d}stickX=dx/m;stickY=dy/m;nub.style.transform='translate('+dx+'px,'+dy+'px)'}
+ stick.onpointerdown=e=>{stickActive=true;stick.setPointerCapture(e.pointerId);stickMove(e)};stick.onpointermove=e=>{if(stickActive)stickMove(e)};const resetStick=()=>{stickActive=false;stickX=stickY=0;nub.style.transform='translate(0,0)'};stick.onpointerup=resetStick;stick.onpointercancel=resetStick;
  let last=performance.now();
  function frame(now){requestAnimationFrame(frame);const dt=Math.min((now-last)/1000,.025);last=now;
   if(started&&!paused){
-   const forward=(keys.w?1:0)-(keys.s?1:0)-stickY,right=(keys.d?1:0)-(keys.a?1:0)+stickX;
-   vx+=(right*8-vx)*Math.min(1,dt*4);vz+=(forward*8-vz)*Math.min(1,dt*4);
+   const forward=(keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdown?1:0)-stickY,right=(keys.d?1:0)-(keys.a?1:0)+stickX;
+   const moveX=right*Math.cos(cameraYaw)+forward*Math.sin(cameraYaw),moveZ=right*Math.sin(cameraYaw)-forward*Math.cos(cameraYaw);
+   vx+=(moveX*10-vx)*Math.min(1,dt*5);vz+=(moveZ*10-vz)*Math.min(1,dt*5);
    if(!swinging){vx*=.985;vz*=.985;vy-=20*dt}else if(anchor){const p=new THREE.Vector3(x,y,z),diff=p.sub(anchor),len=diff.length();if(len>24){const pull=diff.normalize().multiplyScalar(-Math.min(18,(len-24)*2));vx+=pull.x*dt;vy+=pull.y*dt;vz+=pull.z*dt}if(rope)rope.geometry.setFromPoints([new THREE.Vector3(x,y+2,z),anchor])}
    x+=vx*dt;y+=vy*dt;z+=vz*dt;if(y<0){y=0;vy=0}
    for(const roof of rooftops){if(Math.abs(x-roof.x)<roof.w/2-.25&&Math.abs(z-roof.z)<roof.d/2-.25&&vy<=0&&y<=roof.top&&y+Math.max(0,-vy*dt)>=roof.top-.15){y=roof.top;vy=0}}
