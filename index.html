@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Web City</title>
 <style>
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#081321;color:white;font-family:Arial,sans-serif}canvas{display:block}#menu,#error{position:fixed;inset:0;z-index:5;display:grid;place-items:center;background:linear-gradient(140deg,#07111f,#12345b);padding:20px}#error{display:none;z-index:8;background:#081321} .panel{width:min(500px,94vw);padding:28px;border:1px solid #ffffff40;border-radius:18px;background:#091827ed;text-align:center}h1{font-size:clamp(38px,9vw,64px);margin:0 0 12px;letter-spacing:-2px}p{color:#c6d8eb;line-height:1.5}.btn{border:0;border-radius:10px;padding:15px 24px;background:#e3313c;color:white;font-weight:900;font-size:16px}#hud{position:fixed;inset:0;pointer-events:none;text-shadow:0 2px 5px #000;font-weight:bold}.brand{position:absolute;top:15px;left:16px;letter-spacing:2px}.status{position:absolute;top:15px;right:16px;font-size:12px}#help{position:absolute;bottom:12px;left:12px;font-size:12px;line-height:1.5;background:#07111dcc;padding:9px;border-radius:8px}#tophelp{position:absolute;top:48px;left:50%;transform:translateX(-50%);font-size:11px;line-height:1.5;text-align:center;background:#07111dcc;border:1px solid #ffffff35;border-radius:9px;padding:7px 12px;white-space:nowrap}#mobile{display:none;position:fixed;bottom:16px;left:0;right:0;justify-content:space-between;padding:0 14px;pointer-events:none}#stick{width:110px;height:110px;border:2px solid #ffffff88;border-radius:50%;background:#07111b99;pointer-events:auto;touch-action:none;position:relative}#nub{position:absolute;width:42px;height:42px;left:32px;top:32px;border-radius:50%;background:#ffffffbb}#buttons{display:flex;gap:8px;align-items:end;pointer-events:auto}#buttons button{width:58px;height:58px;border-radius:50%;border:1px solid white;background:#123b69;color:white;font-weight:bold;font-size:11px;touch-action:none}#buttons #swing{background:#d52c3c}@media(pointer:coarse){#mobile{display:flex}#help{display:none}.status{top:auto;bottom:140px}}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#081321;color:white;font-family:Arial,sans-serif}canvas{display:block}#menu,#error{position:fixed;inset:0;z-index:5;display:grid;place-items:center;background:linear-gradient(140deg,#07111f,#12345b);padding:20px}#error{display:none;z-index:8;background:#081321} .panel{width:min(500px,94vw);padding:28px;border:1px solid #ffffff40;border-radius:18px;background:#091827ed;text-align:center}h1{font-size:clamp(38px,9vw,64px);margin:0 0 12px;letter-spacing:-2px}p{color:#c6d8eb;line-height:1.5}.btn{border:0;border-radius:10px;padding:15px 24px;background:#e3313c;color:white;font-weight:900;font-size:16px}#hud{position:fixed;inset:0;pointer-events:none;text-shadow:0 2px 5px #000;font-weight:bold}.brand{position:absolute;top:15px;left:16px;letter-spacing:2px}.status{position:absolute;top:15px;right:16px;font-size:12px}#help{position:absolute;bottom:12px;left:12px;font-size:12px;line-height:1.5;background:#07111dcc;padding:9px;border-radius:8px}#tophelp{position:absolute;top:48px;left:50%;transform:translateX(-50%);font-size:11px;line-height:1.5;text-align:center;background:#07111dcc;border:1px solid #ffffff35;border-radius:9px;padding:7px 12px;white-space:nowrap}#mobile{display:none;position:fixed;bottom:16px;left:0;right:0;justify-content:space-between;align-items:end;padding:0 14px;pointer-events:none;z-index:7}#dpad{display:grid;grid-template-columns:48px 48px 48px;grid-template-rows:48px 48px;gap:4px;pointer-events:auto}#dpad button{border:1px solid #ffffffaa;border-radius:10px;background:#102f50dd;color:white;font-weight:900;font-size:18px;touch-action:none}#dpad .up{grid-column:2}#dpad .left{grid-column:1;grid-row:2}#dpad .down{grid-column:2;grid-row:2}#dpad .right{grid-column:3;grid-row:2}#stick{width:110px;height:110px;border:2px solid #ffffff88;border-radius:50%;background:#07111b99;pointer-events:auto;touch-action:none;position:relative}#nub{position:absolute;width:42px;height:42px;left:32px;top:32px;border-radius:50%;background:#ffffffbb}#buttons{display:flex;gap:8px;align-items:end;pointer-events:auto}#buttons button{width:58px;height:58px;border-radius:50%;border:1px solid white;background:#123b69;color:white;font-weight:bold;font-size:11px;touch-action:none}#buttons #swing{background:#d52c3c}@media(pointer:coarse){#mobile{display:flex}#help{display:none}.status{top:auto;bottom:140px}}
 </style>
 </head>
 <body>
 <div id="menu"><div class="panel"><h1>WEB CITY</h1><p>A lighter 3D city prototype. Explore, jump and swing between the rooftops.</p><button class="btn" id="start">ENTER THE CITY</button><p style="font-size:11px">Mobile-friendly test build</p></div></div>
 <div id="error"><div class="panel"><h2>3D graphics couldn't start</h2><p id="errorText">This browser may be blocking WebGL. Try opening the game in Safari or Chrome with graphics enabled.</p><button class="btn" onclick="location.reload()">TRY AGAIN</button></div></div>
 <div id="hud"><div class="brand">WEB CITY</div><div class="status" id="status">READY</div><div id="tophelp">IPAD KEYBOARD: TAP GAME, THEN WASD · SPACE JUMP · E ZIP · HOLD MOUSE TO SWING</div><div id="help">iPad keyboard: tap game, then WASD · Space jump · E zip · Hold mouse to swing</div></div>
-<div id="mobile"><div id="stick"><div id="nub"></div></div><div id="buttons"><button id="jump">JUMP</button><button id="zip">ZIP</button><button id="swing">SWING</button></div></div>
+<div id="mobile"><div id="dpad"><button class="up" data-move="forward">▲</button><button class="left" data-move="left">◀</button><button class="down" data-move="back">▼</button><button class="right" data-move="right">▶</button></div><div id="buttons"><button id="jump">JUMP</button><button id="zip">ZIP</button><button id="swing">SWING</button></div></div>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 const menu=document.getElementById('menu'),errorBox=document.getElementById('error'),status=document.getElementById('status');
@@ -66,14 +66,32 @@ try{
 }
 if(renderer){
  let x=0,z=0,y=0,vx=0,vz=0,vy=0,yaw=0,cameraYaw=0,anchor=null,swinging=false,draggingCamera=false,lastPointerX=0;
- const keys={};let stickX=0,stickY=0,stickActive=false;
+ const keys={forward:false,back:false,left:false,right:false};let stickX=0,stickY=0,stickActive=false;
  const keyMap={KeyW:'forward',ArrowUp:'forward',KeyS:'back',ArrowDown:'back',KeyA:'left',ArrowLeft:'left',KeyD:'right',ArrowRight:'right'};
- function movementForKey(e){const code=e.code||'';const key=(e.key||'').toLowerCase();return keyMap[code]||({w:'forward',arrowup:'forward',s:'back',arrowdown:'back',a:'left',arrowleft:'left',d:'right',arrowright:'right'}[key]||null)}
- document.addEventListener('keydown',e=>{const move=movementForKey(e);if(move){keys[move]=true;e.preventDefault()}if(e.code==='Space'||e.key===' '){e.preventDefault();if(started&&y<=.01)vy=9}if(e.code==='KeyE'||(e.key||'').toLowerCase()==='e')zip();},true);
- document.addEventListener('keyup',e=>{const move=movementForKey(e);if(move)keys[move]=false;},true);
- addEventListener('blur',()=>{Object.keys(keys).forEach(k=>keys[k]=false)});
- document.addEventListener('pointerdown',()=>{if(started)renderer.domElement.focus()});
- renderer.domElement.addEventListener('click',()=>renderer.domElement.focus()); renderer.domElement.addEventListener('pointerdown',e=>{if(started&&e.pointerType!=='mouse'){draggingCamera=true;lastPointerX=e.clientX}}); renderer.domElement.addEventListener('pointermove',e=>{if(draggingCamera){cameraYaw-=(e.clientX-lastPointerX)*.008;lastPointerX=e.clientX}}); addEventListener('pointerup',()=>draggingCamera=false); addEventListener('mousemove',e=>{if(e.buttons===2)cameraYaw-=e.movementX*.006});
+ function keyAction(e,down){
+  const k=(e.key||'').toLowerCase(), action=keyMap[e.code]||({w:'forward',arrowup:'forward',s:'back',arrowdown:'back',a:'left',arrowleft:'left',d:'right',arrowright:'right'}[k]);
+  if(action){keys[action]=down;e.preventDefault();return}
+  if(down&&(e.code==='Space'||k===' ')){if(started&&y<=.05)vy=10;e.preventDefault()}
+  if(down&&(e.code==='KeyE'||k==='e'))zip();
+ }
+ window.addEventListener('keydown',e=>keyAction(e,true),true);
+ window.addEventListener('keyup',e=>keyAction(e,false),true);
+ window.addEventListener('blur',()=>{Object.keys(keys).forEach(k=>keys[k]=false)});
+ document.querySelectorAll('[data-move]').forEach(btn=>{
+  const dir=btn.dataset.move;
+  const down=e=>{e.preventDefault();keys[dir]=true;if(btn.setPointerCapture&&e.pointerId!==undefined)try{btn.setPointerCapture(e.pointerId)}catch(_){}};
+  const up=e=>{e.preventDefault();keys[dir]=false};
+  btn.addEventListener('pointerdown',down);btn.addEventListener('pointerup',up);btn.addEventListener('pointercancel',up);btn.addEventListener('lostpointercapture',up);
+  btn.addEventListener('contextmenu',e=>e.preventDefault());
+ });
+ document.getElementById('start').onclick=()=>{started=true;paused=false;menu.style.display='none';status.textContent='EXPLORE THE CITY';};
+ addEventListener('mousedown',e=>{if(e.button===0&&started)begin()});
+ addEventListener('mouseup',e=>{if(e.button===0)stop()});
+ document.getElementById('swing').onpointerdown=e=>{e.preventDefault();begin()};
+ document.getElementById('swing').onpointerup=e=>{e.preventDefault();stop()};
+ document.getElementById('swing').onpointercancel=stop;
+ document.getElementById('zip').onpointerdown=e=>{e.preventDefault();zip()};
+ document.getElementById('jump').onpointerdown=e=>{e.preventDefault();if(y<=.05)vy=10};
  function nearest(){let best=null,dist=120;scene.children.forEach(o=>{if(o.isMesh&&o.geometry.type==='BoxGeometry'&&o.position.y>10){const d=Math.hypot(o.position.x-x,o.position.z-z);if(d<dist){dist=d;best=new THREE.Vector3(o.position.x,o.position.y+o.geometry.parameters.height/2,o.position.z)}}});return best}
  function begin(){if(swinging)return;anchor=nearest();if(anchor){swinging=true;rope=new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(x,y+2,z),anchor]),new THREE.LineBasicMaterial({color:0xffffff}));scene.add(rope)}}
  function stop(){swinging=false;anchor=null;if(rope){scene.remove(rope);rope.geometry.dispose();rope.material.dispose();rope=null}}
@@ -88,9 +106,9 @@ if(renderer){
  function frame(now){requestAnimationFrame(frame);const dt=Math.min((now-last)/1000,.025);last=now;
   if(started&&!paused){
    const forward=(keys.forward?1:0)-(keys.back?1:0)-stickY,right=(keys.right?1:0)-(keys.left?1:0)+stickX;
-   const moveX=right*Math.cos(cameraYaw)+forward*Math.sin(cameraYaw),moveZ=right*Math.sin(cameraYaw)-forward*Math.cos(cameraYaw);
-   vx+=(moveX*10-vx)*Math.min(1,dt*5);vz+=(moveZ*10-vz)*Math.min(1,dt*5);
-   if(!swinging){vx*=.985;vz*=.985;vy-=20*dt}else if(anchor){const p=new THREE.Vector3(x,y,z),diff=p.sub(anchor),len=diff.length();if(len>24){const pull=diff.normalize().multiplyScalar(-Math.min(18,(len-24)*2));vx+=pull.x*dt;vy+=pull.y*dt;vz+=pull.z*dt}if(rope)rope.geometry.setFromPoints([new THREE.Vector3(x,y+2,z),anchor])}
+   const inputLen=Math.hypot(forward,right)||1, f=forward/inputLen, r=right/inputLen;
+   const moveX=r*Math.cos(cameraYaw)+f*Math.sin(cameraYaw),moveZ=r*Math.sin(cameraYaw)-f*Math.cos(cameraYaw);
+   if(!swinging){vx=moveX*9;vz=moveZ*9;vy-=20*dt}else{vx+=moveX*4*dt;vz+=moveZ*4*dt;}else if(anchor){const p=new THREE.Vector3(x,y,z),diff=p.sub(anchor),len=diff.length();if(len>24){const pull=diff.normalize().multiplyScalar(-Math.min(18,(len-24)*2));vx+=pull.x*dt;vy+=pull.y*dt;vz+=pull.z*dt}if(rope)rope.geometry.setFromPoints([new THREE.Vector3(x,y+2,z),anchor])}
    x+=vx*dt;y+=vy*dt;z+=vz*dt;if(y<0){y=0;vy=0}
    for(const roof of rooftops){if(Math.abs(x-roof.x)<roof.w/2-.25&&Math.abs(z-roof.z)<roof.d/2-.25&&vy<=0&&y<=roof.top&&y+Math.max(0,-vy*dt)>=roof.top-.15){y=roof.top;vy=0}}
    hero.position.set(x,y,z);hero.rotation.y=Math.atan2(-vx,-vz);
